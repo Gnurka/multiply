@@ -37,6 +37,82 @@ body {
   text-align: center;
 }
 
+.screen[hidden] {
+  display: none;
+}
+
+.start-screen {
+  padding: 8px 0;
+}
+
+.elephant {
+  display: block;
+  width: clamp(128px, 42vw, 160px);
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+.elephant-bob {
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.start-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.start-subtitle {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.start-button {
+  width: min(100%, 260px);
+  min-height: 60px;
+  padding: 14px 32px;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.05s;
+}
+
+.start-button:hover {
+  background: var(--accent-dark);
+}
+
+.start-button:active {
+  transform: scale(0.98);
+}
+
+.start-button:focus-visible {
+  outline: 3px solid rgba(59, 110, 245, 0.4);
+  outline-offset: 3px;
+}
+
+.practice-screen:focus {
+  outline: none;
+}
+
 h1 {
   margin: 0 0 24px;
   font-size: 1.25rem;
@@ -180,6 +256,10 @@ h1 {
     font-size: 1.05rem;
   }
 
+  .start-subtitle {
+    margin-bottom: 22px;
+  }
+
   .question {
     margin-bottom: 16px;
     font-size: clamp(2.2rem, 13vw, 3rem);
@@ -201,5 +281,11 @@ h1 {
 
   .key-action {
     font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elephant-bob {
+    animation: none;
   }
 }

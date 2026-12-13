@@ -8,30 +8,58 @@
 </head>
 <body>
   <main class="card">
-    <h1>Multiplication Practice</h1>
+    <section class="screen start-screen" id="start-screen">
+      <svg class="elephant" viewBox="0 0 180 160" role="img" aria-label="A cute waving elephant">
+        <g class="elephant-bob">
+          <ellipse cx="42" cy="70" rx="30" ry="36" fill="#cfd9ef" stroke="#9fb0d2" stroke-width="2"/>
+          <ellipse cx="138" cy="70" rx="30" ry="36" fill="#cfd9ef" stroke="#9fb0d2" stroke-width="2"/>
+          <ellipse cx="42" cy="72" rx="18" ry="23" fill="#e8eef9"/>
+          <ellipse cx="138" cy="72" rx="18" ry="23" fill="#e8eef9"/>
+          <ellipse cx="90" cy="76" rx="52" ry="48" fill="#bfcde8" stroke="#9fb0d2" stroke-width="2"/>
+          <path d="M90 92 c-2 18 6 28 20 28 c11 0 17 -8 17 -18" fill="none" stroke="#9fb0d2" stroke-width="22" stroke-linecap="round"/>
+          <path d="M90 92 c-2 18 6 28 20 28 c11 0 17 -8 17 -18" fill="none" stroke="#bfcde8" stroke-width="16" stroke-linecap="round"/>
+          <path d="M78 86 q12 9 24 0" fill="none" stroke="#7f92b8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="58" cy="86" r="7" fill="#f3b7c4" opacity="0.85"/>
+          <circle cx="122" cy="86" r="7" fill="#f3b7c4" opacity="0.85"/>
+          <circle cx="70" cy="66" r="5.5" fill="#1e2a44"/>
+          <circle cx="110" cy="66" r="5.5" fill="#1e2a44"/>
+          <circle cx="72" cy="64" r="1.8" fill="#fff"/>
+          <circle cx="112" cy="64" r="1.8" fill="#fff"/>
+        </g>
+      </svg>
 
-    <p class="question" id="question">7 × 8 =</p>
+      <h1 class="start-title">Multiplication Practice</h1>
+      <p class="start-subtitle">Practise the 1–10 tables</p>
+      <button type="button" class="start-button" id="start-button">Start practice</button>
+    </section>
 
-    <div class="answer is-empty" id="answer" role="status" aria-label="Your answer">?</div>
+    <section class="screen practice-screen" id="practice-screen" tabindex="-1" hidden>
+      <h1>Multiplication Practice</h1>
 
-    <div class="keypad" id="keypad" role="group" aria-label="Number pad">
-      <button type="button" class="key" data-digit="1">1</button>
-      <button type="button" class="key" data-digit="2">2</button>
-      <button type="button" class="key" data-digit="3">3</button>
-      <button type="button" class="key" data-digit="4">4</button>
-      <button type="button" class="key" data-digit="5">5</button>
-      <button type="button" class="key" data-digit="6">6</button>
-      <button type="button" class="key" data-digit="7">7</button>
-      <button type="button" class="key" data-digit="8">8</button>
-      <button type="button" class="key" data-digit="9">9</button>
-      <button type="button" class="key key-delete" id="delete-key" aria-label="Delete last digit">⌫</button>
-      <button type="button" class="key" data-digit="0">0</button>
-      <button type="button" class="key key-action" id="action-key">Check</button>
-    </div>
+      <div class="prompt">
+        <p class="question" id="question">7 × 8 =</p>
+        <div class="answer is-empty" id="answer" role="status" aria-label="Your answer">?</div>
+      </div>
 
-    <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+        <button type="button" class="key" data-digit="1">1</button>
+        <button type="button" class="key" data-digit="2">2</button>
+        <button type="button" class="key" data-digit="3">3</button>
+        <button type="button" class="key" data-digit="4">4</button>
+        <button type="button" class="key" data-digit="5">5</button>
+        <button type="button" class="key" data-digit="6">6</button>
+        <button type="button" class="key" data-digit="7">7</button>
+        <button type="button" class="key" data-digit="8">8</button>
+        <button type="button" class="key" data-digit="9">9</button>
+        <button type="button" class="key key-delete" id="delete-key" aria-label="Delete last digit">⌫</button>
+        <button type="button" class="key" data-digit="0">0</button>
+        <button type="button" class="key key-action" id="action-key">Check</button>
+      </div>
 
-    <p class="score" id="score">0 of 0 correct</p>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+
+      <p class="score" id="score">0 of 0 correct</p>
+    </section>
   </main>
 
   <script src="app.js"></script>
