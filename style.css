@@ -47,7 +47,7 @@ body {
 
 .elephant {
   display: block;
-  width: clamp(128px, 42vw, 160px);
+  width: clamp(140px, 44vw, 176px);
   height: auto;
   margin: 0 auto 12px;
 }
