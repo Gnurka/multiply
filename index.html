@@ -8,30 +8,41 @@
 </head>
 <body>
   <main class="card">
-    <h1>Multiplication Practice</h1>
+    <section class="screen start-screen" id="start-screen">
+      <img class="elephant" src="elephant.svg" alt="A cute waving elephant">
 
-    <p class="question" id="question">7 × 8 =</p>
+      <h1 class="start-title">Multiplication Practice</h1>
+      <p class="start-subtitle">Practise the 1–10 tables</p>
+      <button type="button" class="start-button" id="start-button">Start practice</button>
+    </section>
 
-    <div class="answer is-empty" id="answer" role="status" aria-label="Your answer">?</div>
+    <section class="screen practice-screen" id="practice-screen" tabindex="-1" hidden>
+      <h1>Multiplication Practice</h1>
 
-    <div class="keypad" id="keypad" role="group" aria-label="Number pad">
-      <button type="button" class="key" data-digit="1">1</button>
-      <button type="button" class="key" data-digit="2">2</button>
-      <button type="button" class="key" data-digit="3">3</button>
-      <button type="button" class="key" data-digit="4">4</button>
-      <button type="button" class="key" data-digit="5">5</button>
-      <button type="button" class="key" data-digit="6">6</button>
-      <button type="button" class="key" data-digit="7">7</button>
-      <button type="button" class="key" data-digit="8">8</button>
-      <button type="button" class="key" data-digit="9">9</button>
-      <button type="button" class="key key-delete" id="delete-key" aria-label="Delete last digit">⌫</button>
-      <button type="button" class="key" data-digit="0">0</button>
-      <button type="button" class="key key-action" id="action-key">Check</button>
-    </div>
+      <div class="prompt">
+        <p class="question" id="question">7 × 8 =</p>
+        <div class="answer is-empty" id="answer" role="status" aria-label="Your answer">?</div>
+      </div>
 
-    <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+        <button type="button" class="key" data-digit="1">1</button>
+        <button type="button" class="key" data-digit="2">2</button>
+        <button type="button" class="key" data-digit="3">3</button>
+        <button type="button" class="key" data-digit="4">4</button>
+        <button type="button" class="key" data-digit="5">5</button>
+        <button type="button" class="key" data-digit="6">6</button>
+        <button type="button" class="key" data-digit="7">7</button>
+        <button type="button" class="key" data-digit="8">8</button>
+        <button type="button" class="key" data-digit="9">9</button>
+        <button type="button" class="key key-delete" id="delete-key" aria-label="Delete last digit">⌫</button>
+        <button type="button" class="key" data-digit="0">0</button>
+        <button type="button" class="key key-action" id="action-key">Check</button>
+      </div>
 
-    <p class="score" id="score">0 of 0 correct</p>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+
+      <p class="score" id="score">0 of 0 correct</p>
+    </section>
   </main>
 
   <script src="app.js"></script>

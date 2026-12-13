@@ -4,6 +4,9 @@ const keypadEl = document.getElementById("keypad");
 const actionKeyEl = document.getElementById("action-key");
 const feedbackEl = document.getElementById("feedback");
 const scoreEl = document.getElementById("score");
+const startScreenEl = document.getElementById("start-screen");
+const practiceScreenEl = document.getElementById("practice-screen");
+const startButtonEl = document.getElementById("start-button");
 
 const state = {
   a: 0,
@@ -119,6 +122,19 @@ function submit() {
   }
 }
 
+function startPractice() {
+  state.correct = 0;
+  state.total = 0;
+  state.lastKey = null;
+  state.value = "";
+
+  scoreEl.textContent = "0 of 0 correct";
+  startScreenEl.hidden = true;
+  practiceScreenEl.hidden = false;
+  practiceScreenEl.focus();
+  nextQuestion();
+}
+
 keypadEl.addEventListener("click", (event) => {
   const button = event.target.closest("button");
 
@@ -137,6 +153,10 @@ keypadEl.addEventListener("click", (event) => {
 
 // Physical keyboard support (laptops/desktops).
 document.addEventListener("keydown", (event) => {
+  if (practiceScreenEl.hidden) {
+    return;
+  }
+
   if (event.key === "Enter") {
     event.preventDefault();
     submit();
@@ -156,4 +176,4 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-nextQuestion();
+startButtonEl.addEventListener("click", startPractice);
