@@ -44,20 +44,29 @@ h1 {
   color: var(--muted);
 }
 
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
 .question {
-  margin: 0 0 20px;
-  font-size: clamp(2.5rem, 12vw, 4rem);
+  margin: 0;
+  font-size: clamp(2.2rem, 10.5vw, 3.5rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .answer {
   display: grid;
   place-items: center;
-  width: 140px;
+  flex: none;
+  width: 130px;
   height: 64px;
-  margin: 0 auto 24px;
   font-size: 2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -180,14 +189,19 @@ h1 {
     font-size: 1.05rem;
   }
 
+  .prompt {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
   .question {
-    margin-bottom: 16px;
-    font-size: clamp(2.2rem, 13vw, 3rem);
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
   }
 
   .answer {
-    height: 60px;
-    margin-bottom: 18px;
+    width: 104px;
+    height: 56px;
+    font-size: 1.8rem;
   }
 
   .keypad {
@@ -201,5 +215,15 @@ h1 {
 
   .key-action {
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .prompt {
+    gap: 8px;
+  }
+
+  .answer {
+    width: 96px;
   }
 }
