@@ -12,20 +12,22 @@
 
     <p class="question" id="question">7 × 8 =</p>
 
-    <form id="answer-form" autocomplete="off">
-      <label class="visually-hidden" for="answer">Your answer</label>
-      <input
-        id="answer"
-        class="answer"
-        type="text"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="3"
-        placeholder="?"
-        aria-describedby="feedback"
-      >
-      <button type="submit" id="check-button" class="check-button">Check</button>
-    </form>
+    <div class="answer is-empty" id="answer" role="status" aria-label="Your answer">?</div>
+
+    <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+      <button type="button" class="key" data-digit="1">1</button>
+      <button type="button" class="key" data-digit="2">2</button>
+      <button type="button" class="key" data-digit="3">3</button>
+      <button type="button" class="key" data-digit="4">4</button>
+      <button type="button" class="key" data-digit="5">5</button>
+      <button type="button" class="key" data-digit="6">6</button>
+      <button type="button" class="key" data-digit="7">7</button>
+      <button type="button" class="key" data-digit="8">8</button>
+      <button type="button" class="key" data-digit="9">9</button>
+      <button type="button" class="key key-delete" id="delete-key" aria-label="Delete last digit">⌫</button>
+      <button type="button" class="key" data-digit="0">0</button>
+      <button type="button" class="key key-action" id="action-key">Check</button>
+    </div>
 
     <p id="feedback" class="feedback" aria-live="polite"></p>
 

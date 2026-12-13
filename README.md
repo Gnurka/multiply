@@ -2,7 +2,7 @@
 
 A small, dependency-free web app for practising the multiplication tables (1–10).
 
-Each round shows a random multiplication fact. Type the answer and press **Enter** (or **Check**). You get instant feedback and a count of how many you've answered correctly.
+Each round shows a random multiplication fact. Tap the on-screen number pad (or type on a physical keyboard) and press **Check** — or **Enter**. You get instant feedback and a count of how many you've answered correctly.
 
 ## Run it
 
