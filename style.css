@@ -52,21 +52,6 @@ body {
   margin: 0 auto 12px;
 }
 
-.elephant-bob {
-  animation: bob 3s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 .start-title {
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 7vw, 2rem);
@@ -281,11 +266,5 @@ h1 {
 
   .key-action {
     font-size: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .elephant-bob {
-    animation: none;
   }
 }

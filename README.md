@@ -19,3 +19,4 @@ Then visit http://localhost:8000.
 - `index.html` – page structure
 - `style.css` – layout and styling
 - `app.js` – question generation, answer checking and scoring
+- `elephant.svg` – start-screen mascot and its bobbing animation
