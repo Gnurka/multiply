@@ -1,7 +1,7 @@
 const questionEl = document.getElementById("question");
-const formEl = document.getElementById("answer-form");
 const answerEl = document.getElementById("answer");
-const checkButtonEl = document.getElementById("check-button");
+const keypadEl = document.getElementById("keypad");
+const actionKeyEl = document.getElementById("action-key");
 const feedbackEl = document.getElementById("feedback");
 const scoreEl = document.getElementById("score");
 
@@ -11,11 +11,26 @@ const state = {
   lastKey: null,
   correct: 0,
   total: 0,
+  value: "",
   phase: "asking", // "asking" | "done"
 };
 
 function randomFactor() {
   return Math.floor(Math.random() * 10) + 1;
+}
+
+function renderAnswer() {
+  answerEl.textContent = state.value === "" ? "?" : state.value;
+  answerEl.classList.toggle("is-empty", state.value === "");
+}
+
+function setKeysLocked(locked) {
+  keypadEl.querySelectorAll("button").forEach((button) => {
+    if (button === actionKeyEl) {
+      return;
+    }
+    button.disabled = locked;
+  });
 }
 
 function nextQuestion() {
@@ -37,27 +52,46 @@ function nextQuestion() {
   state.a = a;
   state.b = b;
   state.lastKey = key;
+  state.value = "";
   state.phase = "asking";
 
   questionEl.textContent = `${a} × ${b} =`;
-  answerEl.value = "";
-  answerEl.disabled = false;
   feedbackEl.textContent = "";
   feedbackEl.className = "feedback";
-  checkButtonEl.textContent = "Check";
-  answerEl.focus();
+  actionKeyEl.textContent = "Check";
+  setKeysLocked(false);
+  renderAnswer();
+}
+
+function appendDigit(digit) {
+  if (state.phase !== "asking" || state.value.length >= 3) {
+    return;
+  }
+
+  if (state.value === "0") {
+    state.value = "";
+  }
+
+  state.value += digit;
+  renderAnswer();
+}
+
+function backspace() {
+  if (state.phase !== "asking") {
+    return;
+  }
+
+  state.value = state.value.slice(0, -1);
+  renderAnswer();
 }
 
 function checkAnswer() {
-  const value = answerEl.value.trim();
-
-  if (value === "") {
-    answerEl.focus();
+  if (state.value === "") {
     return;
   }
 
   const expected = state.a * state.b;
-  const isCorrect = Number(value) === expected;
+  const isCorrect = Number(state.value) === expected;
 
   state.total += 1;
   if (isCorrect) {
@@ -72,26 +106,53 @@ function checkAnswer() {
   scoreEl.textContent = `${state.correct} of ${state.total} correct`;
 
   state.phase = "done";
-  answerEl.disabled = true;
-  checkButtonEl.textContent = "Next";
-  checkButtonEl.focus();
+  actionKeyEl.textContent = "Next";
+  setKeysLocked(true);
+  actionKeyEl.focus();
 }
 
-formEl.addEventListener("submit", (event) => {
-  event.preventDefault();
-
+function submit() {
   if (state.phase === "done") {
     nextQuestion();
   } else {
     checkAnswer();
   }
+}
+
+keypadEl.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+
+  if (!button) {
+    return;
+  }
+
+  if (button.dataset.digit !== undefined) {
+    appendDigit(button.dataset.digit);
+  } else if (button.id === "delete-key") {
+    backspace();
+  } else if (button === actionKeyEl) {
+    submit();
+  }
 });
 
-// Digits only: ignore stray characters on devices with a full keyboard.
-answerEl.addEventListener("input", () => {
-  const digits = answerEl.value.replace(/\D/g, "");
-  if (digits !== answerEl.value) {
-    answerEl.value = digits;
+// Physical keyboard support (laptops/desktops).
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    submit();
+    return;
+  }
+
+  if (state.phase !== "asking") {
+    return;
+  }
+
+  if (/^[0-9]$/.test(event.key)) {
+    event.preventDefault();
+    appendDigit(event.key);
+  } else if (event.key === "Backspace") {
+    event.preventDefault();
+    backspace();
   }
 });
 
