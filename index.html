@@ -17,6 +17,7 @@
     </section>
 
     <section class="screen practice-screen" id="practice-screen" tabindex="-1" hidden>
+      <p class="timer" id="timer" role="timer" aria-label="Time remaining">03:00</p>
       <h1>Multiplication Practice</h1>
 
       <div class="prompt">
@@ -42,6 +43,21 @@
       <p id="feedback" class="feedback" aria-live="polite"></p>
 
       <p class="score" id="score">0 of 0 correct</p>
+
+      <div class="results" id="results" hidden>
+        <p class="results-title">Time's up!</p>
+        <div class="results-stats">
+          <p class="result result-correct">
+            <span class="result-count" id="result-correct">0</span>
+            <span class="result-label">Correct</span>
+          </p>
+          <p class="result result-wrong">
+            <span class="result-count" id="result-wrong">0</span>
+            <span class="result-label">Wrong</span>
+          </p>
+        </div>
+        <button type="button" class="start-button" id="restart-button">Play again</button>
+      </div>
     </section>
   </main>
 

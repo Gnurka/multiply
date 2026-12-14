@@ -6,14 +6,14 @@ See `README.md` for what the app is. Keep this project small and static.
 
 - Plain HTML/CSS/JS. No build step, dependencies or frameworks.
 - No editable answer input: the in-page keypad replaces the iOS numpad. Keep it that way.
-- No timers, sounds, accounts or storage unless asked; progress is session-only.
+- The 3-minute round timer is the only timer. No sounds, accounts or storage; progress is session-only.
 - Reuse the CSS variables in `style.css`.
 - The animation lives inside `elephant.svg` (external CSS can't reach an `<img>` SVG); keep its `prefers-reduced-motion` rule.
 
 ## Code map
 
 - `index.html`: one card with `#start-screen` and a hidden `#practice-screen`.
-- `app.js`: one `state` (`a`, `b`, `lastKey`, `correct`, `total`, `value`, `phase`). `nextQuestion()` avoids repeating an unordered fact; keypad clicks are delegated on `#keypad`; `#action-key` toggles Check/Next; keyboard digits/Backspace/Enter are ignored while practice is hidden.
+- `app.js`: one `state` (`a`, `b`, `lastKey`, `correct`, `total`, `value`, `phase`, `deadline`, `timerId`). `nextQuestion()` avoids repeating an unordered fact; keypad clicks are delegated on `#keypad`; `#action-key` toggles Check/Next; keyboard digits/Backspace/Enter are ignored while practice is hidden or the round is over. The session-only timer is deadline-based (`Date.now()` vs `state.deadline`) so background-tab throttling can't stretch the round; hitting 0 adds `.is-over` to `#practice-screen` and shows `#results` (correct/wrong + Play again).
 - `style.css`: breakpoints at 480px and 360px (the longest equation, `10 × 10 = 100`, must fit).
 
 ## Verify

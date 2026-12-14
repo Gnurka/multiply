@@ -98,6 +98,19 @@ body {
   outline: none;
 }
 
+.timer {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.timer.is-low {
+  color: var(--wrong);
+}
+
 h1 {
   margin: 0 0 24px;
   font-size: 1.25rem;
@@ -224,6 +237,62 @@ h1 {
   border-top: 1px solid var(--border);
   font-size: 0.95rem;
   color: var(--muted);
+}
+
+.practice-screen.is-over .prompt,
+.practice-screen.is-over .keypad,
+.practice-screen.is-over .feedback,
+.practice-screen.is-over .score {
+  display: none;
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.results-title {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.results-stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.result {
+  flex: 1 1 0;
+  max-width: 140px;
+  margin: 0;
+  padding: 14px 10px;
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+.result-count {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.result-label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.result-correct .result-count {
+  color: var(--correct);
+}
+
+.result-wrong .result-count {
+  color: var(--wrong);
 }
 
 @media (max-width: 480px) {

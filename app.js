@@ -7,6 +7,13 @@ const scoreEl = document.getElementById("score");
 const startScreenEl = document.getElementById("start-screen");
 const practiceScreenEl = document.getElementById("practice-screen");
 const startButtonEl = document.getElementById("start-button");
+const timerEl = document.getElementById("timer");
+const resultsEl = document.getElementById("results");
+const resultCorrectEl = document.getElementById("result-correct");
+const resultWrongEl = document.getElementById("result-wrong");
+const restartButtonEl = document.getElementById("restart-button");
+
+const ROUND_SECONDS = 180;
 
 const state = {
   a: 0,
@@ -15,7 +22,9 @@ const state = {
   correct: 0,
   total: 0,
   value: "",
-  phase: "asking", // "asking" | "done"
+  phase: "asking", // "asking" | "done" | "over"
+  deadline: 0,
+  timerId: null,
 };
 
 function randomFactor() {
@@ -89,7 +98,7 @@ function backspace() {
 }
 
 function checkAnswer() {
-  if (state.value === "") {
+  if (state.phase !== "asking" || state.value === "") {
     return;
   }
 
@@ -115,11 +124,65 @@ function checkAnswer() {
 }
 
 function submit() {
+  if (state.phase === "over") {
+    return;
+  }
+
   if (state.phase === "done") {
     nextQuestion();
   } else {
     checkAnswer();
   }
+}
+
+function formatTime(seconds) {
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const secs = String(seconds % 60).padStart(2, "0");
+  return `${minutes}:${secs}`;
+}
+
+function remainingSeconds() {
+  return Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+}
+
+function renderTimer() {
+  const remaining = remainingSeconds();
+
+  timerEl.textContent = formatTime(remaining);
+  timerEl.classList.toggle("is-low", remaining > 0 && remaining <= 10);
+  return remaining;
+}
+
+function stopTimer() {
+  if (state.timerId !== null) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+function timeUp() {
+  stopTimer();
+  state.phase = "over";
+
+  timerEl.textContent = "00:00";
+  timerEl.classList.remove("is-low");
+  resultCorrectEl.textContent = state.correct;
+  resultWrongEl.textContent = state.total - state.correct;
+  practiceScreenEl.classList.add("is-over");
+  resultsEl.hidden = false;
+  restartButtonEl.focus();
+}
+
+function startTimer() {
+  stopTimer();
+  state.deadline = Date.now() + ROUND_SECONDS * 1000;
+  timerEl.classList.remove("is-low");
+  renderTimer();
+  state.timerId = setInterval(() => {
+    if (renderTimer() === 0) {
+      timeUp();
+    }
+  }, 250);
 }
 
 function startPractice() {
@@ -129,9 +192,12 @@ function startPractice() {
   state.value = "";
 
   scoreEl.textContent = "0 of 0 correct";
+  resultsEl.hidden = true;
+  practiceScreenEl.classList.remove("is-over");
   startScreenEl.hidden = true;
   practiceScreenEl.hidden = false;
   practiceScreenEl.focus();
+  startTimer();
   nextQuestion();
 }
 
@@ -153,7 +219,7 @@ keypadEl.addEventListener("click", (event) => {
 
 // Physical keyboard support (laptops/desktops).
 document.addEventListener("keydown", (event) => {
-  if (practiceScreenEl.hidden) {
+  if (practiceScreenEl.hidden || state.phase === "over") {
     return;
   }
 
@@ -177,3 +243,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 startButtonEl.addEventListener("click", startPractice);
+restartButtonEl.addEventListener("click", startPractice);
