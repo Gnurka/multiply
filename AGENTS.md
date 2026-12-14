@@ -25,3 +25,5 @@ See `README.md` for what the app is. Keep this project small and static.
 ## Git
 
 Feature branch → `git merge --squash` on `main` → one commit → push. Match existing style: 2 spaces, double quotes, semicolons.
+
+Always stop and wait for the user's approval before committing. Once approved, commit and push.
