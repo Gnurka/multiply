@@ -8,7 +8,7 @@ A no-dependency web app for an 8–10 year old to practise the 1–10 tables. No
 
 1. Press **Start practice** on the elephant start screen. A 3-minute timer starts counting down.
 2. Answer the random fact (`7 × 8 =`) with the on-screen keypad (or keyboard digits), then **Check**/**Enter**.
-3. Feedback appears immediately; **Next** loads the following fact. The score is correct out of attempts for the round and resets on Start, Play again or reload.
+3. Feedback appears immediately under the keypad and stays there; the next fact loads straight away, with no Next button. The score is correct out of attempts for the round and resets on Start, Play again or reload.
 4. When the timer reaches `00:00`, the round ends and shows how many answers were correct and wrong, with a **Play again** button for a fresh 3-minute round.
 
 `a × b` and `b × a` count as the same fact, so it never repeats back-to-back. Answers are capped at 3 digits. The answer is deliberately not a text input — the in-page keypad replaced the iOS numpad.

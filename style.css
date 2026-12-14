@@ -176,7 +176,7 @@ h1 {
   background: var(--surface);
 }
 
-.key:active:not(:disabled) {
+.key:active {
   transform: scale(0.97);
   background: var(--surface-pressed);
 }
@@ -184,11 +184,6 @@ h1 {
 .key:focus-visible {
   outline: 3px solid rgba(59, 110, 245, 0.4);
   outline-offset: 2px;
-}
-
-.key:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 
 .key-delete {
@@ -207,13 +202,8 @@ h1 {
   border-color: var(--accent-dark);
 }
 
-.key-action:active:not(:disabled) {
+.key-action:active {
   background: var(--accent-dark);
-}
-
-.key-action:disabled {
-  background: var(--accent);
-  border-color: var(--accent);
 }
 
 .feedback {

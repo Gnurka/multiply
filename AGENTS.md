@@ -13,7 +13,7 @@ See `README.md` for what the app is. Keep this project small and static.
 ## Code map
 
 - `index.html`: one card with `#start-screen` and a hidden `#practice-screen`.
-- `app.js`: one `state` (`a`, `b`, `lastKey`, `correct`, `total`, `value`, `phase`, `deadline`, `timerId`). `nextQuestion()` avoids repeating an unordered fact; keypad clicks are delegated on `#keypad`; `#action-key` toggles Check/Next; keyboard digits/Backspace/Enter are ignored while practice is hidden or the round is over. The session-only timer is deadline-based (`Date.now()` vs `state.deadline`) so background-tab throttling can't stretch the round; hitting 0 adds `.is-over` to `#practice-screen` and shows `#results` (correct/wrong + Play again).
+- `app.js`: one `state` (`a`, `b`, `lastKey`, `correct`, `total`, `value`, `phase`, `deadline`, `timerId`). `nextQuestion()` avoids repeating an unordered fact and deliberately leaves the previous result line alone; keypad clicks are delegated on `#keypad`; `#action-key` only ever checks, and the next fact loads immediately (the result line is cleared on Start/Play again); keyboard digits/Backspace/Enter are ignored while practice is hidden or the round is over. The session-only timer is deadline-based (`Date.now()` vs `state.deadline`) so background-tab throttling can't stretch the round; hitting 0 adds `.is-over` to `#practice-screen` and shows `#results` (correct/wrong + Play again).
 - `style.css`: breakpoints at 480px and 360px (the longest equation, `10 × 10 = 100`, must fit).
 
 ## Verify

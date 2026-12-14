@@ -22,7 +22,7 @@ const state = {
   correct: 0,
   total: 0,
   value: "",
-  phase: "asking", // "asking" | "done" | "over"
+  phase: "asking", // "asking" | "over"
   deadline: 0,
   timerId: null,
 };
@@ -34,15 +34,6 @@ function randomFactor() {
 function renderAnswer() {
   answerEl.textContent = state.value === "" ? "?" : state.value;
   answerEl.classList.toggle("is-empty", state.value === "");
-}
-
-function setKeysLocked(locked) {
-  keypadEl.querySelectorAll("button").forEach((button) => {
-    if (button === actionKeyEl) {
-      return;
-    }
-    button.disabled = locked;
-  });
 }
 
 function nextQuestion() {
@@ -68,10 +59,6 @@ function nextQuestion() {
   state.phase = "asking";
 
   questionEl.textContent = `${a} × ${b} =`;
-  feedbackEl.textContent = "";
-  feedbackEl.className = "feedback";
-  actionKeyEl.textContent = "Check";
-  setKeysLocked(false);
   renderAnswer();
 }
 
@@ -117,22 +104,16 @@ function checkAnswer() {
 
   scoreEl.textContent = `${state.correct} of ${state.total} correct`;
 
-  state.phase = "done";
-  actionKeyEl.textContent = "Next";
-  setKeysLocked(true);
-  actionKeyEl.focus();
+  // The result stays visible under the keypad; the next fact loads straight away.
+  nextQuestion();
 }
 
 function submit() {
-  if (state.phase === "over") {
+  if (state.phase !== "asking") {
     return;
   }
 
-  if (state.phase === "done") {
-    nextQuestion();
-  } else {
-    checkAnswer();
-  }
+  checkAnswer();
 }
 
 function formatTime(seconds) {
@@ -192,6 +173,8 @@ function startPractice() {
   state.value = "";
 
   scoreEl.textContent = "0 of 0 correct";
+  feedbackEl.textContent = "";
+  feedbackEl.className = "feedback";
   resultsEl.hidden = true;
   practiceScreenEl.classList.remove("is-over");
   startScreenEl.hidden = true;
