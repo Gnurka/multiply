@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 200 232" width="200" height="232">
+  <style>
+    .elephant-bob {
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .confetti {
+      animation: spray 2.4s ease-out infinite;
+      animation-delay: var(--d);
+    }
+
+    @keyframes spray {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0);
+      }
+
+      16% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25));
+      }
+
+      62% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .elephant-bob,
+      .confetti {
+        animation: none;
+      }
+    }
+  </style>
+
+  <ellipse cx="100" cy="186" rx="54" ry="7" fill="#e9eef7"/>
+
+  <g class="elephant-bob">
+    <path d="M144 152 C160 154 169 146 169 134" fill="none" stroke="#172c3f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M144 152 C160 154 169 146 169 134" fill="none" stroke="#c1cbd5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M168 136 c4 -10 12 -10 14 -2 c1 6 -8 9 -14 2 z" fill="#909dac" stroke="#172c3f" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <ellipse cx="34" cy="88" rx="31" ry="37" fill="#c1cbd5" stroke="#172c3f" stroke-width="5" transform="rotate(-8 34 88)"/>
+    <ellipse cx="166" cy="88" rx="31" ry="37" fill="#c1cbd5" stroke="#172c3f" stroke-width="5" transform="rotate(8 166 88)"/>
+    <ellipse cx="34" cy="90" rx="19" ry="25" fill="#ffe5e5" transform="rotate(-8 34 90)"/>
+    <ellipse cx="166" cy="90" rx="19" ry="25" fill="#ffe5e5" transform="rotate(8 166 90)"/>
+    <path d="M24 96 q-2 8 2 13" fill="none" stroke="#f4d3d6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M176 96 q2 8 -2 13" fill="none" stroke="#f4d3d6" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M100 34 C71 34 47 54 46 82 C45 97 50 108 57 115 C47 123 42 137 42 151 C42 168 56 181 74 181 C82 181 88 177 100 177 C112 177 118 181 126 181 C144 181 158 168 158 151 C158 137 153 123 143 115 C150 108 155 97 154 82 C153 54 129 34 100 34 Z" fill="#c1cbd5" stroke="#172c3f" stroke-width="5" stroke-linejoin="round"/>
+
+    <path d="M96 40 C91 25 104 19 111 26 C118 32 113 41 104 40" fill="#c1cbd5" stroke="#172c3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M100 104 C90 116 68 116 56 104 C44 92 44 74 56 66" fill="none" stroke="#172c3f" stroke-width="20" stroke-linecap="round"/>
+    <path d="M100 104 C90 116 68 116 56 104 C44 92 44 74 56 66" fill="none" stroke="#c1cbd5" stroke-width="12" stroke-linecap="round"/>
+
+    <ellipse cx="70" cy="56" rx="17" ry="10" fill="#e8ecef" opacity="0.7" transform="rotate(-20 70 56)"/>
+
+    <path d="M94 117 q5 4 9 1" fill="none" stroke="#7e8fa3" stroke-width="2" stroke-linecap="round"/>
+    <path d="M92 128 q5 4 8 1" fill="none" stroke="#7e8fa3" stroke-width="2" stroke-linecap="round"/>
+
+    <ellipse cx="76" cy="88" rx="11" ry="13" fill="#172c3f"/>
+    <ellipse cx="124" cy="88" rx="11" ry="13" fill="#172c3f"/>
+    <ellipse cx="72" cy="83" rx="4.5" ry="5.5" fill="#feffff" transform="rotate(-20 72 83)"/>
+    <ellipse cx="128" cy="83" rx="4.5" ry="5.5" fill="#feffff" transform="rotate(-20 128 83)"/>
+    <circle cx="81" cy="94" r="2" fill="#feffff"/>
+    <circle cx="119" cy="94" r="2" fill="#feffff"/>
+
+    <path d="M66 69 q8 -6 15 -1" fill="none" stroke="#172c3f" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M134 69 q-8 -6 -15 -1" fill="none" stroke="#172c3f" stroke-width="3.5" stroke-linecap="round"/>
+
+    <ellipse cx="57" cy="107" rx="10" ry="7" fill="#fb8da1" opacity="0.85"/>
+    <ellipse cx="143" cy="107" rx="10" ry="7" fill="#fb8da1" opacity="0.85"/>
+
+    <g transform="translate(61 58)">
+      <g class="confetti" transform="translate(-10 -62)" style="--dx:-10px;--dy:-62px;--d:-0.1s">
+        <rect x="-5" y="-3.5" width="10" height="7" rx="2" fill="#fb8da1" transform="rotate(-24)"/>
+      </g>
+      <g class="confetti" transform="translate(12 -72)" style="--dx:12px;--dy:-72px;--d:-0.5s">
+        <circle r="4" fill="#3b6ef5"/>
+      </g>
+      <g class="confetti" transform="translate(24 -56)" style="--dx:24px;--dy:-56px;--d:-0.9s">
+        <rect x="-3.5" y="-5" width="7" height="10" rx="2" fill="#1f9d63" transform="rotate(18)"/>
+      </g>
+      <g class="confetti" transform="translate(-4 -48)" style="--dx:-4px;--dy:-48px;--d:-0.3s">
+        <circle r="3.5" fill="#d64545"/>
+      </g>
+      <g class="confetti" transform="translate(34 -64)" style="--dx:34px;--dy:-64px;--d:-1.3s">
+        <rect x="-5" y="-3.5" width="10" height="7" rx="2" fill="#f5b547" transform="rotate(32)"/>
+      </g>
+      <g class="confetti" transform="translate(2 -34)" style="--dx:2px;--dy:-34px;--d:-0.7s">
+        <path d="M-7 1 q7 -8 14 -1" fill="none" stroke="#7a5cf0" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="confetti" transform="translate(18 -58)" style="--dx:18px;--dy:-58px;--d:-1.7s">
+        <rect x="-3.5" y="-5" width="7" height="10" rx="2" fill="#3b6ef5" transform="rotate(-16)"/>
+      </g>
+      <g class="confetti" transform="translate(40 -48)" style="--dx:40px;--dy:-48px;--d:-1.1s">
+        <circle r="3" fill="#fb8da1"/>
+      </g>
+      <g class="confetti" transform="translate(26 -28)" style="--dx:26px;--dy:-28px;--d:-2.1s">
+        <path d="M-7 -1 q7 8 14 1" fill="none" stroke="#1f9d63" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="confetti" transform="translate(-14 -50)" style="--dx:-14px;--dy:-50px;--d:-1.5s">
+        <circle r="4" fill="#f5b547"/>
+      </g>
+      <g class="confetti" transform="translate(8 -22)" style="--dx:8px;--dy:-22px;--d:-0.4s">
+        <rect x="-5" y="-3" width="10" height="6" rx="2" fill="#d64545" transform="rotate(-38)"/>
+      </g>
+      <g class="confetti" transform="translate(30 -70)" style="--dx:30px;--dy:-70px;--d:-1.9s">
+        <circle r="3" fill="#7a5cf0"/>
+      </g>
+      <g class="confetti" transform="translate(-26 -46)" style="--dx:-26px;--dy:-46px;--d:-0.6s">
+        <circle r="3.5" fill="#3b6ef5"/>
+      </g>
+      <g class="confetti" transform="translate(-20 -68)" style="--dx:-20px;--dy:-68px;--d:-1.4s">
+        <rect x="-5" y="-3" width="10" height="6" rx="2" fill="#f5b547" transform="rotate(22)"/>
+      </g>
+      <g class="confetti" transform="translate(-40 -56)" style="--dx:-40px;--dy:-56px;--d:-1.0s">
+        <path d="M-7 1 q7 -8 14 -1" fill="none" stroke="#fb8da1" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="confetti" transform="translate(-30 -26)" style="--dx:-30px;--dy:-26px;--d:-2.0s">
+        <circle r="3" fill="#1f9d63"/>
+      </g>
+    </g>
+  </g>
+</svg>

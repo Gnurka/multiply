@@ -240,6 +240,17 @@ h1 {
   display: none;
 }
 
+.results.is-waiting .start-button {
+  visibility: hidden;
+}
+
+.results-elephant {
+  display: block;
+  width: clamp(110px, 34vw, 140px);
+  height: auto;
+  margin: 0 auto 4px;
+}
+
 .results-title {
   margin: 0 0 20px;
   font-size: 1.5rem;

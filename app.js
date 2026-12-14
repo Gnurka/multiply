@@ -13,7 +13,9 @@ const resultCorrectEl = document.getElementById("result-correct");
 const resultWrongEl = document.getElementById("result-wrong");
 const restartButtonEl = document.getElementById("restart-button");
 
-const ROUND_SECONDS = 180;
+const ROUND_SECONDS = 60;
+// The results screen shows the score at once; Play again follows a beat later.
+const RESTART_DELAY_MS = 2000;
 
 const state = {
   a: 0,
@@ -24,6 +26,7 @@ const state = {
   value: "",
   phase: "asking", // "asking" | "over"
   deadline: 0,
+  restartAt: 0,
   timerId: null,
 };
 
@@ -142,8 +145,8 @@ function stopTimer() {
 }
 
 function timeUp() {
-  stopTimer();
   state.phase = "over";
+  state.restartAt = Date.now() + RESTART_DELAY_MS;
 
   timerEl.textContent = "00:00";
   timerEl.classList.remove("is-low");
@@ -151,6 +154,12 @@ function timeUp() {
   resultWrongEl.textContent = state.total - state.correct;
   practiceScreenEl.classList.add("is-over");
   resultsEl.hidden = false;
+  resultsEl.classList.add("is-waiting");
+}
+
+function showRestart() {
+  stopTimer();
+  resultsEl.classList.remove("is-waiting");
   restartButtonEl.focus();
 }
 
@@ -160,6 +169,14 @@ function startTimer() {
   timerEl.classList.remove("is-low");
   renderTimer();
   state.timerId = setInterval(() => {
+    // Keep the tick alive through the results pause; it holds the only timer.
+    if (state.phase === "over") {
+      if (Date.now() >= state.restartAt) {
+        showRestart();
+      }
+      return;
+    }
+
     if (renderTimer() === 0) {
       timeUp();
     }
@@ -176,6 +193,7 @@ function startPractice() {
   feedbackEl.textContent = "";
   feedbackEl.className = "feedback";
   resultsEl.hidden = true;
+  resultsEl.classList.remove("is-waiting");
   practiceScreenEl.classList.remove("is-over");
   startScreenEl.hidden = true;
   practiceScreenEl.hidden = false;
