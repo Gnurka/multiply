@@ -7,6 +7,8 @@ const scoreEl = document.getElementById("score");
 const startScreenEl = document.getElementById("start-screen");
 const practiceScreenEl = document.getElementById("practice-screen");
 const startButtonEl = document.getElementById("start-button");
+const elephantPreviewEl = document.getElementById("elephant-preview");
+const elephantEl = document.getElementById("elephant");
 const timerEl = document.getElementById("timer");
 const resultsEl = document.getElementById("results");
 const resultCorrectEl = document.getElementById("result-correct");
@@ -16,6 +18,20 @@ const restartButtonEl = document.getElementById("restart-button");
 const ROUND_SECONDS = 60;
 // The results screen shows the score at once; Play again follows a beat later.
 const RESTART_DELAY_MS = 2000;
+
+// Row 0 of elephant.png is the 8-frame confetti/trunk-trumpet loop.
+const ELEPHANT_COLS = 8;
+const ELEPHANT_ROWS = 4;
+const ELEPHANT_FRAME_MS = 125;
+const START_ELEPHANT_FRAME_MS = 500;
+// Trim 1px each side so a confetti sliver at a cell edge doesn't leak into the next frame.
+const ELEPHANT_TRIM = 1;
+
+const elephantPreviewCtx = elephantPreviewEl.getContext("2d");
+const elephantCtx = elephantEl.getContext("2d");
+const elephantImage = new Image();
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let elephantImageRequested = false;
 
 const state = {
   a: 0,
@@ -29,6 +45,112 @@ const state = {
   restartAt: 0,
   timerId: null,
 };
+
+function loadElephantImage() {
+  if (elephantImageRequested) {
+    return;
+  }
+
+  elephantImageRequested = true;
+  elephantImage.src = "elephant.png";
+}
+
+function drawElephantFrame(ctx, canvas, frame) {
+  const frameWidth = elephantImage.naturalWidth / ELEPHANT_COLS;
+  const frameHeight = elephantImage.naturalHeight / ELEPHANT_ROWS;
+  const cropWidth = frameWidth - ELEPHANT_TRIM * 2;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(
+    elephantImage,
+    frame * frameWidth + ELEPHANT_TRIM,
+    0,
+    cropWidth,
+    frameHeight,
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+  );
+}
+
+function createElephantAnimation(canvas, ctx, frameCount, frameMs, isVisible) {
+  let frameId = null;
+  let startTime = null;
+  let lastFrame = -1;
+
+  function stop() {
+    if (frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+  }
+
+  function tick(timestamp) {
+    if (!isVisible()) {
+      stop();
+      return;
+    }
+
+    if (startTime === null) {
+      startTime = timestamp;
+    }
+
+    const frame =
+      Math.floor((timestamp - startTime) / frameMs) % frameCount;
+
+    if (frame !== lastFrame) {
+      drawElephantFrame(ctx, canvas, frame);
+      lastFrame = frame;
+    }
+
+    frameId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!isVisible()) {
+      return;
+    }
+
+    loadElephantImage();
+
+    if (!elephantImage.complete || elephantImage.naturalWidth === 0) {
+      return;
+    }
+
+    if (reduceMotion.matches) {
+      stop();
+      drawElephantFrame(ctx, canvas, 0);
+      return;
+    }
+
+    if (frameId !== null) {
+      return;
+    }
+
+    drawElephantFrame(ctx, canvas, 0);
+    startTime = null;
+    lastFrame = 0;
+    frameId = requestAnimationFrame(tick);
+  }
+
+  return { start, stop };
+}
+
+const startElephant = createElephantAnimation(
+  elephantPreviewEl,
+  elephantPreviewCtx,
+  2,
+  START_ELEPHANT_FRAME_MS,
+  () => !startScreenEl.hidden,
+);
+const resultsElephant = createElephantAnimation(
+  elephantEl,
+  elephantCtx,
+  ELEPHANT_COLS,
+  ELEPHANT_FRAME_MS,
+  () => !resultsEl.hidden,
+);
 
 function randomFactor() {
   return Math.floor(Math.random() * 10) + 1;
@@ -155,6 +277,7 @@ function timeUp() {
   practiceScreenEl.classList.add("is-over");
   resultsEl.hidden = false;
   resultsEl.classList.add("is-waiting");
+  resultsElephant.start();
 }
 
 function showRestart() {
@@ -192,6 +315,8 @@ function startPractice() {
   scoreEl.textContent = "0 of 0 correct";
   feedbackEl.textContent = "";
   feedbackEl.className = "feedback";
+  startElephant.stop();
+  resultsElephant.stop();
   resultsEl.hidden = true;
   resultsEl.classList.remove("is-waiting");
   practiceScreenEl.classList.remove("is-over");
@@ -245,3 +370,12 @@ document.addEventListener("keydown", (event) => {
 
 startButtonEl.addEventListener("click", startPractice);
 restartButtonEl.addEventListener("click", startPractice);
+elephantImage.addEventListener("load", () => {
+  startElephant.start();
+  resultsElephant.start();
+});
+reduceMotion.addEventListener("change", () => {
+  startElephant.start();
+  resultsElephant.start();
+});
+loadElephantImage();

@@ -22,8 +22,7 @@ Open `index.html`, or run `python3 -m http.server` and visit http://localhost:80
 - `index.html` – start and practice screens
 - `style.css` – layout, palette variables, responsive rules
 - `app.js` – questions, keypad, checking, score
-- `elephant.svg` – start-screen mascot and its animation
-- `elephant-confetti.svg` – results-screen mascot blowing confetti
+- `elephant.png` – elephant spritesheet (first two frames animated on the start screen; row 0 animated on the results screen)
 
 ## Deploy
 

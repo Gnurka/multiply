@@ -9,7 +9,7 @@
 <body>
   <main class="card">
     <section class="screen start-screen" id="start-screen">
-      <img class="elephant" src="elephant.svg" alt="A cute baby elephant">
+      <canvas class="elephant-preview" id="elephant-preview" width="680" height="765" role="img" aria-label="A cute baby elephant"></canvas>
 
       <h1 class="start-title">Multiplication Practice</h1>
       <p class="start-subtitle">Practise the 1–10 tables</p>
@@ -45,7 +45,7 @@
       <p class="score" id="score">0 of 0 correct</p>
 
       <div class="results" id="results" hidden>
-        <img class="results-elephant" src="elephant-confetti.svg" alt="">
+        <canvas class="results-elephant" id="elephant" width="680" height="765" aria-hidden="true"></canvas>
         <p class="results-title">Time's up!</p>
         <div class="results-stats">
           <p class="result result-correct">

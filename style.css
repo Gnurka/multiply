@@ -45,7 +45,7 @@ body {
   padding: 8px 0;
 }
 
-.elephant {
+.elephant-preview {
   display: block;
   width: clamp(140px, 44vw, 176px);
   height: auto;
